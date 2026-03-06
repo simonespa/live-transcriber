@@ -10,6 +10,6 @@
   "author": "",
   "devDependencies": {
     "live-server": "^1.2.2",
-    "serve": "^14.2.4"
+    "serve": "^14.2.6"
   }
 }
