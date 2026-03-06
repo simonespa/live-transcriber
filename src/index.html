@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-time Audio Transcription with Transformers.js</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+        background-color: #f4f4f4;
+      }
+      #container {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+      }
+      #status {
+        font-style: italic;
+        color: #666;
+        margin-bottom: 15px;
+      }
+      #controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        align-items: center;
+      }
+      input[type="url"] {
+        flex-grow: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 8px 15px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+      #output {
+        border: 1px solid #ddd;
+        padding: 15px;
+        min-height: 200px;
+        border-radius: 4px;
+        background-color: #fafafa;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <h1>Real-time Audio Transcription</h1>
+      <p>
+        Enter the URL of an audio stream (e.g., an internet radio station) and
+        click "Start Transcription". This demo uses the `xenova/whisper-tiny.en`
+        model running entirely in your browser via a Web Worker.
+      </p>
+
+      <div id="controls">
+        <input
+          type="url"
+          id="audio-url"
+          value="http://icecast.unitedradio.it/Virgin.mp3"
+        />
+        <button id="start-button">Start Transcription</button>
+      </div>
+
+      <div id="status">Status: Idle</div>
+      <h2>Transcription:</h2>
+      <div id="output"></div>
+    </div>
+
+    <audio id="audio-player" crossorigin="anonymous"></audio>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

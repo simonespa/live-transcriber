@@ -1,0 +1,15 @@
+{
+  "name": "live-transcribe",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "start": "serve src/"
+  },
+  "keywords": [],
+  "author": "",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.4"
+  }
+}
